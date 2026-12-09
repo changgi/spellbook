@@ -61,7 +61,7 @@
 "낱말 사전": "lexicon terms",
 "낱말과 대장은 브라우저 안에서만 다루고, 저장하거나 전송하지 않습니다. 내려받는 보고서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 표본은 모두 가상의 조사 기록입니다.": "Terms and ledger entries live in the browser only; nothing is stored or sent. The report and CSV are made only when the user saves them. Every sample is an invented search.",
 "낱말의 표기 후보와 기관별 검색 링크를 만들고, 찾은 기록을 대장으로 남겨 해외 소장 한국 기록 조사의 빈 곳을 가리는 정적 페이지입니다. 입력을 저장하거나 어디로 보내지 않습니다.": "A static page that builds spelling candidates and archive search links, keeps the records you find in a ledger, and shows where an overseas-Korean-records search is still empty. It neither stores nor sends your input.",
-"내 낱말 넣기": "Use my own term",
+"내 낱말 넣기": "Try my own term",
 "네 축": "Four axes",
 "높음": "High",
 "다음에 할 일": "What to do next",
@@ -133,7 +133,7 @@
 "표기를 바꿔 다시 찾는다": "search by another name",
 "표본 · 조선 (Chosen 조사)": "Sample · Joseon (a Chosen search)",
 "표본 조사 판정 요약": "Sample search verdict summary",
-"표본으로 보기": "See the sample",
+"표본으로 보기": "Try the sample",
 "핵심 표기 3/3 · 기관 4/7": "core spellings 3/3 · archives 4/7",
 "확인": "Confirmed",
 "확인 — 원문을 봤다": "Confirmed — I saw the original"
