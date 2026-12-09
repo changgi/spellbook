@@ -130,7 +130,7 @@
 "표기는 근거와 함께": "Spellings come with evidence",
 "표기로 찾는 해외 기록": "Finding overseas records by spelling",
 "표기를 고르면 그 표기로 각 기관의 검색을 엽니다. 링크는 새 탭에서 열리고, 뒤진 기관은 직접 표시하세요. 기관마다 소장 성격이 달라 같은 표기로도 결과가 다릅니다.": "Pick a spelling and each archive's search opens with it. Links open in a new tab; mark the archives you have searched yourself. Each archive holds different material, so the same spelling returns different records.",
-"표기를 바꿔 다시 찾는다": "change the spelling, search again",
+"표기를 바꿔 다시 찾는다": "search by another name",
 "표본 · 조선 (Chosen 조사)": "Sample · Joseon (a Chosen search)",
 "표본 조사 판정 요약": "Sample search verdict summary",
 "표본으로 보기": "See the sample",
