@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spellbook — 표기 하나가 백 년의 기록을 가른다</title>
+<meta name="description" content="조선·Chosen·Corea — 같은 대상도 표기가 다르면 검색은 다른 결과를 냅니다. 낱말을 넣으면 시대와 근거가 붙은 표기 후보, 기관별 검색 링크, 찾은 기록 대장을 만들고 어디까지 뒤졌는지 판정합니다. 입력은 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/spellbook/">
+<meta name="theme-color" content="#f5f2e9">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Spellbook">
+<meta property="og:title" content="표기 하나가 백 년의 기록을 가른다">
+<meta property="og:description" content="표기 후보·기관 검색 링크·찾은 기록 대장으로 해외 소장 한국 기록 조사의 빈 곳을 찾습니다.">
+<meta property="og:url" content="https://changgi.github.io/spellbook/">
+<meta property="og:image" content="https://changgi.github.io/spellbook/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spellbook 화면 — 조선의 표기 후보와 기관별 검색, 조사 판정">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spellbook — 표기 하나가 백 년의 기록을 가른다">
+<meta name="twitter:description" content="Joseon·Chosen·Corea — 어디까지 뒤졌는지 한 화면에서. 브라우저 안에서만.">
+<meta name="twitter:image" content="https://changgi.github.io/spellbook/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #a13f26; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script id="lang-boot">
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#term">찾을 낱말로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="Spellbook 홈">
+      <span class="brand__mark" aria-hidden="true">SB</span>
+      <span class="brand__name"><b>Spellbook</b><span>표기로 찾는 해외 기록</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#term">찾을 것</a>
+      <a href="#variants">표기</a>
+      <a href="#archives">기관</a>
+      <a href="#scorecard">판정</a>
+      <a href="#ledger">대장</a>
+      <a href="#report">보고서</a>
+      <a href="#method">규칙</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Names, many spellings</p>
+      <h1 id="hero-title">같은 나라, 다른 이름<br>표기를 바꿔 다시 찾는다</h1>
+      <p class="lede">Joseon·Chosen·Corea — 같은 땅을 부르던 이름이 다르면 검색은 다른 결과를 냅니다. 낱말을 넣으면 시대와 근거가 붙은 표기 후보, 기관별 검색 링크, 찾은 기록을 남길 대장을 만들고 어디까지 뒤졌는지 판정합니다. 입력은 저장되지도 전송되지도 않습니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="sample-load" type="button">표본으로 보기</button>
+        <a class="btn ghost" href="#term">내 낱말 넣기</a>
+        <a class="btn ghost" href="#method">판정 규칙</a>
+      </div>
+      <ul class="proof">
+        <li><b>7</b><span>기관</span></li>
+        <li><b>11</b><span>낱말 사전</span></li>
+        <li><b>100</b><span>점 만점</span></li>
+        <li><b>0</b><span>전송</span></li>
+      </ul>
+    </div>
+
+    <div class="specimen" aria-label="표본 조사 판정 요약">
+      <div class="specimen__head">
+        <b>표본 · 조선 (Chosen 조사)</b>
+        <span>표기 7 · 기관 7</span>
+      </div>
+      <div class="specimen__body">
+        <div class="specimen__best">
+          <span class="grade">D</span>
+          <span class="specimen__num">61.9</span>
+          <span class="specimen__unit">/ 100<br>핵심 표기 3/3 · 기관 4/7</span>
+        </div>
+        <ul class="axis-mini" aria-label="네 축">
+          <li data-on="0"><i></i>표기 커버리지</li>
+          <li data-on="0"><i></i>기관 커버리지</li>
+          <li data-on="0"><i></i>발견 기록</li>
+          <li data-on="1"><i></i>기록 품질</li>
+        </ul>
+        <ul class="chiprow" aria-label="시도한 표기">
+          <li>Joseon</li>
+          <li>Chosen</li>
+          <li>Korea</li>
+          <li data-off="1">Corea</li>
+        </ul>
+      </div>
+      <div class="specimen__foot"><span>대장 <b>3건</b></span><span>확인 <b>1건</b></span><span>남은 기관 <b>3곳</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="term" class="sec" aria-labelledby="term-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 찾을 것</p>
+      <h2 id="term-title">찾으려는 낱말 하나</h2>
+      <p class="sec__lede">나라·지명·인물을 넣으면 그 이름이 문서에 적혔던 표기를 시대와 근거와 함께 꺼냅니다. 사전에 없는 낱말은 그대로 한 표기로 시작하니, 문헌에서 본 표기를 직접 더하세요.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>낱말</h3>
+        <span class="panel__note" id="term-status">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="visually-hidden" for="term-input">찾을 낱말</label>
+        <input class="text-input" id="term-input" type="text" value="조선" list="term-list" autocomplete="off" spellcheck="false">
+        <datalist id="term-list">
+          <option value="조선"></option>
+          <option value="한국"></option>
+          <option value="서울"></option>
+          <option value="부산"></option>
+          <option value="인천"></option>
+          <option value="평양"></option>
+          <option value="제주"></option>
+          <option value="독도"></option>
+          <option value="한강"></option>
+          <option value="고종"></option>
+          <option value="대한제국"></option>
+        </datalist>
+        <label class="field" for="type-select"><span>종류</span></label>
+        <select class="text-input" id="type-select">
+          <option value="country">나라</option>
+          <option value="place">지명</option>
+          <option value="person">인물</option>
+          <option value="org">기관</option>
+        </select>
+        <div class="toolbar__right">
+          <button class="btn small" id="look-btn" type="button">표기 후보 보기</button>
+        </div>
+      </div>
+      <p class="hint" id="term-note">사전에 있는 낱말은 근거가 붙은 표기를, 없는 낱말은 입력한 그대로를 첫 후보로 시작합니다.</p>
+    </div>
+  </div>
+</section>
+
+<section id="variants" class="sec sec--alt" aria-labelledby="variants-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 표기</p>
+      <h2 id="variants-title">이 이름은 어떤 철자로 적혔나</h2>
+      <p class="sec__lede">근거 등급 A는 표기법·법령·공식 문서, B는 그 시대의 관용, C는 일본어 로마자처럼 검색에만 쓰는 표기입니다. 시도한 표기는 판정에 들어갑니다.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table class="grid" id="variant-table">
+        <thead><tr><th>표기</th><th>시대</th><th>근거</th><th>등급</th><th>시도</th></tr></thead>
+        <tbody id="variant-body"></tbody>
+      </table>
+    </div>
+
+    <div class="panel panel--tight">
+      <div class="panel__head"><h3>문헌에서 본 표기 더하기</h3><span class="panel__note" id="add-note">—</span></div>
+      <div class="toolbar">
+        <label class="field" for="add-form"><span>표기</span></label>
+        <input class="text-input narrow" id="add-form" type="text" autocomplete="off" spellcheck="false">
+        <label class="field" for="add-era"><span>시대</span></label>
+        <input class="text-input narrow" id="add-era" type="text" autocomplete="off">
+        <label class="field" for="add-basis"><span>근거</span></label>
+        <input class="text-input grow" id="add-basis" type="text" autocomplete="off">
+        <label class="field" for="add-grade"><span>등급</span></label>
+        <select class="text-input narrow" id="add-grade">
+          <option value="B">B · 관용</option>
+          <option value="A">A · 공식</option>
+          <option value="C">C · 검색용</option>
+        </select>
+        <button class="btn small ghost" id="add-variant" type="button">더하기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="archives" class="sec" aria-labelledby="archives-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 기관</p>
+      <h2 id="archives-title">어디부터 뒤질까</h2>
+      <p class="sec__lede">표기를 고르면 그 표기로 각 기관의 검색을 엽니다. 링크는 새 탭에서 열리고, 뒤진 기관은 직접 표시하세요. 기관마다 소장 성격이 달라 같은 표기로도 결과가 다릅니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>검색에 쓸 표기</h3>
+        <span class="panel__note" id="inst-note">—</span>
+      </div>
+      <div class="toolbar">
+        <label class="field" for="inst-select"><span>지금 보는 표기</span></label>
+        <select class="text-input" id="inst-select"></select>
+        <div class="toolbar__right">
+          <button class="btn small ghost" id="open-all" type="button">이 표기로 7개 링크 복사</button>
+        </div>
+      </div>
+      <div class="inst-grid" id="inst-grid"></div>
+      <p class="hint" id="inst-hint">일부 기관은 자동 요청을 막습니다. 링크가 열리지 않으면 브라우저 주소창에 그대로 붙여 넣으세요.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scorecard" class="sec sec--alt" aria-labelledby="score-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 판정</p>
+      <h2 id="score-title">어디까지 뒤졌고, 어디가 비었나</h2>
+      <p class="sec__lede">점수는 네 축의 합입니다. 점수와 별도로, 이 도구로는 판정할 수 없는 것(동명이인, 같은 이름의 다른 대상, 기관 목록에 없는 소장처)을 늘 함께 적습니다.</p>
+    </div>
+
+    <div class="score-grid">
+      <div class="panel score-panel">
+        <div class="panel__head"><h3>판정 점수</h3><span class="panel__note" id="score-note">—</span></div>
+        <div class="score-big">
+          <span class="grade grade--lg" id="grade">—</span>
+          <span class="score-num" id="score">—</span>
+          <span class="score-unit">/ 100</span>
+        </div>
+        <div class="gate" id="gate">—</div>
+        <ul class="counts">
+          <li><b id="c-high">0</b><span>높음</span></li>
+          <li><b id="c-med">0</b><span>보통</span></li>
+          <li><b id="c-low">0</b><span>낮음</span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel__head"><h3>네 축</h3><span class="panel__note" id="axes-note">—</span></div>
+        <div class="axes" id="axis-bars"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head">
+        <h3>발견한 것</h3>
+        <div class="segmented" role="group" aria-label="심각도 필터">
+          <button class="seg" data-sev="all" aria-pressed="true" type="button">전체</button>
+          <button class="seg" data-sev="high" aria-pressed="false" type="button">높음</button>
+          <button class="seg" data-sev="med" aria-pressed="false" type="button">보통</button>
+          <button class="seg" data-sev="low" aria-pressed="false" type="button">낮음</button>
+        </div>
+      </div>
+      <ul class="findings" id="findings" aria-live="polite"></ul>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>다음에 할 일</h3><span class="panel__note" id="fix-note">—</span></div>
+      <div class="fixes" id="fix-cards"></div>
+      <ol class="report" id="fix-list"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="ledger" class="sec" aria-labelledby="ledger-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 대장</p>
+      <h2 id="ledger-title">찾은 것은 조건과 함께 남긴다</h2>
+      <p class="sec__lede">기관·표기·식별번호·연도·링크·판정을 한 줄로 남깁니다. 확인은 원문을 봤을 때, 추정은 목록·요약만 봤을 때, 보류는 관련은 있으나 대상이 같은지 모를 때 씁니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="panel__head"><h3>대장에 더하기</h3><span class="panel__note" id="ledger-note">—</span></div>
+      <div class="ledger-form">
+        <label class="field field--block" for="l-inst"><span>기관</span>
+          <select class="text-input" id="l-inst"></select>
+        </label>
+        <label class="field field--block" for="l-form"><span>표기</span>
+          <select class="text-input" id="l-form"></select>
+        </label>
+        <label class="field field--block" for="l-title"><span>자료명</span>
+          <input class="text-input" id="l-title" type="text" autocomplete="off">
+        </label>
+        <label class="field field--block" for="l-id"><span>식별번호</span>
+          <input class="text-input" id="l-id" type="text" autocomplete="off">
+        </label>
+        <label class="field field--block" for="l-date"><span>연도</span>
+          <input class="text-input" id="l-date" type="text" inputmode="numeric" autocomplete="off">
+        </label>
+        <label class="field field--block" for="l-url"><span>링크</span>
+          <input class="text-input" id="l-url" type="url" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="field field--block" for="l-verdict"><span>판정</span>
+          <select class="text-input" id="l-verdict">
+            <option value="confirm">확인 — 원문을 봤다</option>
+            <option value="probable">추정 — 목록만 봤다</option>
+            <option value="hold">보류 — 같은 대상인지 모르겠다</option>
+          </select>
+        </label>
+        <div class="ledger-form__go">
+          <button class="btn small" id="add-entry" type="button">대장에 더하기</button>
+        </div>
+      </div>
+      <p class="hint" id="ledger-hint">식별번호와 링크가 있으면 나중에 다시 찾을 수 있습니다. 비워 두어도 대장에는 남고, 기록 품질에서만 감점됩니다.</p>
+    </div>
+
+    <div class="table-scroll">
+      <table class="grid" id="ledger-table">
+        <thead><tr><th>기관</th><th>표기</th><th>자료명</th><th>식별번호</th><th>연도</th><th>판정</th><th>지우기</th></tr></thead>
+        <tbody id="ledger-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="sec sec--alt" aria-labelledby="report-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">06 — 보고서</p>
+      <h2 id="report-title">숫자에 조건을 붙여</h2>
+      <p class="sec__lede">문장마다 그 숫자가 나온 조건(표기 수·기관 수·대장 건수·판정 규칙)을 함께 적습니다. 이 보고서는 기록의 가치를 판정하지 않고, 뒤진 자리와 남은 자리만 남깁니다.</p>
+    </div>
+    <div class="panel">
+      <ol class="report" id="report-body"></ol>
+      <div class="toolbar">
+        <button class="btn small ghost" id="copy-report" type="button">문장 복사</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-csv" type="button">CSV 저장</button>
+        <button class="btn small ghost" id="print-report" type="button">인쇄 · PDF</button>
+      </div>
+      <p class="hint" id="report-status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">07 — 규칙</p>
+      <h2 id="method-title">무엇을 세고, 무엇은 세지 않는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>표기는 근거와 함께</h3>
+        <p>사전의 표기는 표기법·법령·공식 문서(A), 그 시대의 관용(B), 검색에만 쓰는 파생 표기(C)로 나눕니다. 근거가 약한 표기는 적게 세고, 확인하지 않은 표기를 지어내지 않습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>뒤진 자리와 찾은 것</h3>
+        <p>표기 커버리지 35 · 기관 커버리지 25 · 발견 기록 20 · 기록 품질 20입니다. 확인 1점, 추정 0.7점, 보류 0.3점으로 세고, 만점 기준은 확인 3건입니다. 점수는 조사가 얼마나 넓고 단단한지를 재는 것이지 기록의 가치를 재는 것이 아닙니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>입력은 남지 않는다</h3>
+        <p>낱말과 대장은 브라우저 안에서만 다루고, 저장하거나 전송하지 않습니다. 내려받는 보고서·CSV는 사용자가 직접 저장할 때만 만들어집니다. 표본은 모두 가상의 조사 기록입니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d3b34" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>같은 표기라도 다른 대상을 가리킬 수 있습니다(동명이인·다른 나라의 같은 지명). 이 도구는 검색 결과의 내용을 보지 않으므로, 대장의 판정은 사람이 원문을 보고 정해야 합니다. 기관 목록은 널리 쓰이는 7곳이며, 소장처가 더 있으면 표기 링크를 직접 만들어 쓰세요.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Spellbook</strong>
+        <p>낱말의 표기 후보와 기관별 검색 링크를 만들고, 찾은 기록을 대장으로 남겨 해외 소장 한국 기록 조사의 빈 곳을 가리는 정적 페이지입니다. 입력을 저장하거나 어디로 보내지 않습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/spellbook">GitHub 저장소</a>
+        <a href="https://github.com/changgi/spellbook/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/spellbook/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">판정 규칙</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f8e7dd;color:#6f2f10">이 도구는 브라우저에서 표기와 대장을 다룹니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script type="module" src="assets/app.js?v=20261209a"></script>
+</body>
+</html>

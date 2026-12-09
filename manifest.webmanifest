@@ -1,0 +1,14 @@
+{
+  "name": "Spellbook — 표기로 찾는 해외 기록",
+  "short_name": "Spellbook",
+  "description": "표기 후보와 기관별 검색 링크, 찾은 기록 대장으로 해외 소장 한국 기록 조사의 빈 곳을 가립니다.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f2e9",
+  "theme_color": "#22304d",
+  "lang": "ko",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
